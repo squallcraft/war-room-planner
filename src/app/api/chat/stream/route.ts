@@ -217,6 +217,9 @@ async function runAgent(
 
   try {
     if (agent === "grok") {
+      // #region agent log
+      console.error('[DEBUG FINAL] Model sent to xAI API:', model);
+      // #endregion
       const res = await fetch(GROK_URL, {
         method: "POST",
         signal: controller.signal,
