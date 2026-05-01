@@ -174,9 +174,6 @@ export async function POST(req: NextRequest) {
       if (tags.includes("grok") || tags.includes("todos")) {
         const base = rolesMap.grok || GROK_DEFAULT_PROMPT;
         const model = reasoningMode ? GROK_REASON : (process.env.GROK_MODEL || GROK_FAST);
-        // #region agent log
-        console.error('[DEBUG-406477] grok model resolution', JSON.stringify({envGROK_MODEL:process.env.GROK_MODEL,GROK_FAST,reasoningMode,finalModel:model}));
-        // #endregion
         tasks.push(runAgent("grok", model, buildSystemPrompt(base, activeRepos, inheritedBlock), chatMessages, sessionId, send));
       }
       if (tags.includes("gemini") || tags.includes("todos")) {
@@ -220,9 +217,6 @@ async function runAgent(
 
   try {
     if (agent === "grok") {
-      // #region agent log
-      console.error('[DEBUG-406477] grok API call', JSON.stringify({modelSentToAPI:model}));
-      // #endregion
       const res = await fetch(GROK_URL, {
         method: "POST",
         signal: controller.signal,
